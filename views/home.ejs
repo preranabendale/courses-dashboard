@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Course Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: url('/wallpaper.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            color: #fff;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px 15px;
+            background-color: rgba(0, 0, 0, 0.6); 
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            transition: transform 0.2s;
+            background-color: rgba(255, 255, 255, 0.9); 
+            color: #000; 
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: #343a40;
+            color: #fff;
+            padding: 15px 0;
+        }
+
+        h1 {
+            text-shadow: 1px 1px 5px #000; 
+        }
+    </style>
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <div class="container content">
+        <h1 class="mb-4 text-center">Welcome to the Course Portal</h1>
+
+        <div class="alert alert-success text-center">
+            Total Courses Available: <strong><%= courses.length %></strong>
+        </div>
+
+        <div class="row">
+            <% courses.forEach(course => { %>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary"><%= course.name %></h5>
+                            <p class="card-text"><strong>Duration:</strong> <%= course.duration %></p>
+                            <p class="card-text"><strong>Fees:</strong> ₹<%= course.fees %></p>
+                            <a href="/courses/<%= course.id %>" class="btn btn-success w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

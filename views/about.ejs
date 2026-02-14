@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - Course Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+    
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+           
+            color: #fff;
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px 30px;
+            background-color: rgba(0,0,0,0.6); /* dark overlay for readability */
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+     
+        .highlight {
+            background-color: #0d6efd;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #343a40;
+            color: #fff;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        
+        @media (max-width: 576px) {
+            .content {
+                padding: 20px 15px;
+            }
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<%- include('partials/header') %>
+
+<div class="container content">
+    <h1>About This Portal</h1>
+    <p>Welcome to the <span class="highlight">Course Portal</span>! This portal helps students explore programming courses in a <span class="highlight">simple, organized</span> way.</p>
+    <p>You can <span class="highlight">view all courses</span>, see details like duration, fees, and instructor information.</p>
+    <p>Built with <span class="highlight">Node.js</span>, <span class="highlight">Express</span>, <span class="highlight">EJS</span>, and <span class="highlight">Bootstrap</span> for a clean and professional layout.</p>
+    <p>Our aim is to make <span class="highlight">learning and exploring tech courses online</span> interactive and user-friendly.</p>
+</div>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>
